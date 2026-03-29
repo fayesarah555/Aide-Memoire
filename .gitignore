@@ -1,0 +1,6 @@
+.env
+uploads/
+aide_memoire.db
+__pycache__/
+*.pyc
+.DS_Store

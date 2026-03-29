@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aide-Mémoire – Revue de littérature</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/>
+  </svg>
+  <h1>Aide-Mémoire</h1>
+  <span>Revue de littérature assistée par IA</span>
+  <button class="btn btn-outline" id="btn-context" style="margin-left:auto;color:#fff;border-color:rgba(255,255,255,.4);font-size:.78rem" onclick="openContextModal()">
+    Contexte du mémoire
+  </button>
+</header>
+
+<!-- ── Modal contexte ── -->
+<div class="modal-overlay hidden" id="modal-overlay">
+  <div class="modal">
+    <h2>Contexte du mémoire</h2>
+    <div>
+      <label for="ctx-sujet">Sujet du mémoire <span style="color:var(--red)">*</span></label>
+      <input id="ctx-sujet" type="text" placeholder="Ex : L'impact des réseaux sociaux sur la santé mentale des adolescents">
+    </div>
+    <div>
+      <label for="ctx-plan">Plan du mémoire <span style="color:var(--gray);font-weight:400">(optionnel)</span></label>
+      <textarea id="ctx-plan" rows="8" placeholder="Ex :&#10;1. Introduction&#10;2. Cadre théorique&#10;   2.1 Définitions&#10;   2.2 Revue de littérature&#10;3. Méthodologie&#10;4. Résultats&#10;5. Discussion&#10;6. Conclusion"></textarea>
+      <p style="font-size:.75rem;color:var(--gray);margin-top:.3rem">Si renseigné, l'outil indiquera dans quelle partie du plan chaque source est pertinente.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeContextModal()">Annuler</button>
+      <button class="btn btn-primary" onclick="saveContext()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+
+    <div class="sidebar-top">
+      <div class="upload-zone" id="upload-zone"><!-- rempli par JS --></div>
+      <input type="file" id="file-input" accept=".pdf" multiple>
+    </div>
+
+    <div class="sidebar-tabs">
+      <button class="tab-btn active" data-tab="sources" onclick="switchTab('sources')">Sources</button>
+      <button class="tab-btn" data-tab="plan" onclick="switchTab('plan')">Plan & Rédaction</button>
+    </div>
+
+    <div id="tab-sources" class="tab-pane">
+      <div class="source-list" id="source-list"><!-- rempli par JS --></div>
+      <div class="sidebar-foot">
+        <p><span id="synth-count"></span></p>
+        <button class="btn btn-outline" id="btn-synth" disabled style="width:100%">Synthèse transversale</button>
+      </div>
+    </div>
+
+    <div id="tab-plan" class="tab-pane hidden">
+      <div class="plan-list" id="plan-list"><!-- rempli par JS --></div>
+    </div>
+
+  </aside>
+
+  <!-- ── Zone principale ── -->
+  <main class="main" id="main">
+    <!-- rempli par JS -->
+  </main>
+
+</div>
+
+<!-- ── Modal rédaction d'une partie ── -->
+<div class="modal-overlay hidden" id="section-modal-overlay">
+  <div class="modal" style="width:640px">
+    <h2 id="section-modal-title"></h2>
+    <p id="section-modal-prompt" style="font-size:.85rem;color:var(--text-lt)"></p>
+
+    <div id="section-sources-area">
+      <label style="font-size:.82rem;font-weight:600;display:block;margin-bottom:.5rem">
+        Sources à utiliser pour cette partie :
+      </label>
+      <div id="section-source-list" style="display:flex;flex-direction:column;gap:.3rem;max-height:180px;overflow-y:auto"></div>
+    </div>
+
+    <div class="modal-footer" style="margin-top:.5rem">
+      <button class="btn btn-outline" onclick="closeSectionModal()">Annuler</button>
+      <button class="btn btn-primary" id="btn-write-section" onclick="writeSectionFromModal()">
+        Générer un exemple de rédaction
+      </button>
+    </div>
+
+    <div id="section-result" class="hidden" style="margin-top:1rem">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem">
+        <div class="section-title" style="margin:0">Exemple de rédaction</div>
+        <button class="btn btn-outline btn-sm btn-icon" onclick="copyText(document.getElementById('section-result-text').textContent)">⎘ Copier</button>
+      </div>
+      <div class="paragraph-box" id="section-result-text"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
